@@ -1,0 +1,154 @@
+{% load static %}
+{% load widget_tweaks %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href=" {% static 'css/registro.css' %} ">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'FAVEVAFOOD.ico' %}">
+    <title>Registro</title>
+</head>
+<body>
+    <main>
+        <h1>Registro de Usuario</h1>
+        
+        {% if form.errors %}
+            <ul class="errorlist">
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li id = "error">{{error}} - {{ field.label }}</li> 
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        {% endif %}
+      
+        <form method="POST" action="" class="form-register" enctype="multipart/form-data">
+            {% csrf_token %}
+             
+            <div>
+                <label for="id_nombre">Nombre:</label>
+                {{ form.nombre }}
+            </div>
+            <div>
+                <label for="id_apellido">Apellido:</label>
+                {{ form.apellido }}
+            </div>
+            <div>
+                <label for="id_nombre_de_usuario">Nombre de Usuario:</label>
+                {{ form.nombre_de_usuario }}
+            </div>
+            <div>
+                <label for="id_correo">Correo:</label>
+                {{ form.correo }}
+            </div>
+            <div>
+                <label for="id_contraseña">Contraseña:</label>
+                {{ form.contraseña }}
+            </div>
+            <div>
+                <label for="id_direccion">Dirección:</label>
+                {{ form.direccion }}
+            </div>
+            <div>
+                <label for="id_ciudad">Ciudad:</label>
+                {{ form.ciudad }}
+            </div>
+            <div>
+                <label for="id_casa_apto">Casa o Apartamento:</label>
+                {{ form.casa_apto }}
+            </div>
+            <div>
+                <label for="id_telefono">Teléfono:</label>
+                {{ form.telefono }}
+            </div>
+            <div>
+                <label for="id_imagen">Imagen de Perfil:</label>
+                {{ form.imagen }}
+            </div>
+            <div>
+                <label for="id_lat">Latitud:</label>
+                {{ form.lat }}
+            </div>
+            <div>
+                <label for="id_log">Longitud:</label>
+                {{ form.log }}
+            </div>
+            <div id="map" style="height: 600px; width: 600px; margin: 20px 0;">
+                {{ map|safe }}
+            </div>
+
+            <!-- Botón fuera del grid pero dentro del form -->
+            <div class="submit-container">
+                <button type="submit">Registrarse</button>
+            </div>
+        </form>
+
+        <p class = "link">¿Ya tienes una cuenta? <a href="{% url 'login' %}">Inicia sesión aquí</a>.</p>
+    </main>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            try {
+                // Verifica si el mapa se ha cargado correctamente
+                const error = document.getElementById('error');
+                if (error) {
+                    alert(error.textContent);
+                }
+
+            } catch (error) {
+               
+            }
+
+            // Obtén los campos ocultos del formulario
+            const latField = document.getElementById('id_lat');
+            const logField = document.getElementById('id_log');
+            const latDisplay = document.getElementById('lat-display');
+            const logDisplay = document.getElementById('log-display');
+    
+            // Encuentra el iframe del mapa
+            const mapIframe = document.querySelector('#map iframe');
+    
+            
+            mapIframe.onload = function() {
+               
+                const iframeDoc = mapIframe.contentDocument || mapIframe.contentWindow.document;
+    
+  
+                const leafletMap = iframeDoc.querySelector('.leaflet-container');
+    
+             
+                leafletMap.addEventListener('click', function(event) {
+                    console.log('Clic detectado en el mapa'); // Para depuración
+    
+                   
+                    const popup = iframeDoc.querySelector('.leaflet-popup-content');
+                    if (popup) {
+                        const popupText = popup.textContent;
+                        console.log(popupText); 
+    
+
+                        const coords = popupText.match(/-?\d+\.\d+/g);
+                        if (coords && coords.length === 2) {
+                            const lat = parseFloat(coords[0]).toFixed(6);
+                            const log = parseFloat(coords[1]).toFixed(6);
+    
+                            console.log(`Latitud: ${lat}, Longitud: ${log}`); 
+    
+                            latField.value = lat;
+                            logField.value = log;
+    
+                            latDisplay.textContent = lat;
+                            logDisplay.textContent = log;
+                        }
+                    }
+                });
+            };
+        });
+    </script>
+</body>
+</html>

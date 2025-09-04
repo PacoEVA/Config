@@ -1,0 +1,131 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href=" {% static 'css/carrito.css' %} ">
+{% endblock %}
+
+{% block content %}
+<div id="contenedor">
+    <h1>🛒 Carrito de Compras</h1>
+  
+    <table border="1" class="table">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Borrar</th>
+            </tr>
+        </thead>
+        <tbody id="carrito-body">
+           
+        </tbody>
+    </table>
+
+
+    <input type="hidden" id="id_lat" name="lat">
+    <input type="hidden" id="id_log" name="log">
+  
+    
+
+    <label for="tipo_direccion">Dirección de envíos:</label>
+    <select id="tipo_direccion" name="tipo_direccion">
+        <option value="guardada">Usar tu dirección guardada</option>
+        <option value="nueva">Cambiar tu dirección</option>
+    </select>
+
+    <div id="direccion-container" style="display: none;">
+        <label for="direccion">Dirección de envío:</label>
+        <input type="text" id="direccion" name="direccion" required>
+
+        <!-- Mapa interactivo -->
+        <div id="map" style="height: 600px; width: 600px; margin: 20px 0;">
+            {{ map|safe }}
+        </div>
+    </div>
+    
+
+  
+    <label for="detalles">Detalles:</label>
+    <textarea id="detalles" name="detalles"></textarea>
+  
+    <label for="metodo_pago">Método de pago:</label>
+    <select id="metodo_pago" name="metodo_pago">
+        <option value="efectivo">Efectivo</option>
+        <option value="tarjeta">Tarjeta</option>
+    </select>
+  
+    <div id="ver_tarjeta" style="display: none;">
+        <label for="numeros_de_tarjeta">Numeros de Tarjeta:</label>
+        <input type="text" id="numeros_de_tarjeta" name="numeros_de_tarjeta" required maxlength="16">
+  
+        <label for="fecha_expiracion">Fecha de expiracion:</label>
+        <input type="text" id="fecha_expiracion" name="fecha_expiracion" required maxlength="7">
+  
+        <label for="ccv">CCV:</label>
+        <input type="text" id="ccv" name="ccv" required maxlength="3">
+    </div>
+    
+    <h2>Subtotal: $<span id="subtotal-carrito">0</span></h2>
+    <h2>Itbis: $<span id="itbis-carrito">0</span></h2>
+    <h2>Total: $<span id="total-carrito">0</span></h2>
+  
+    <button id = 'vaciar' onclick="vaciarCarrito()">Vaciar Carrito🗑️</button>
+    <button id = 'comprar' onclick="realizarCompra()">Realizar Compra<span id = 'pago'>💵</span></button>
+  </div>
+
+  <!--<button onclick="window.location.href = '/';">Volver a la tienda</button> -->
+
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tipoDireccionSelect = document.getElementById('tipo_direccion');
+    const direccionContainer = document.getElementById('direccion-container');
+
+    tipoDireccionSelect.addEventListener('change', function() {
+        if (this.value === 'nueva') {
+            direccionContainer.style.display = 'block';
+        } else {
+            direccionContainer.style.display = 'none';
+        }
+    });
+
+    // Opcional: Inicializar el estado al cargar la página
+    if (tipoDireccionSelect.value === 'nueva') {
+        direccionContainer.style.display = 'block';
+    } else {
+        direccionContainer.style.display = 'none';
+    }
+
+    const latField = document.getElementById('id_lat');
+    const logField = document.getElementById('id_log');
+
+    const mapIframe = document.querySelector('#map iframe');
+
+    mapIframe.onload = function() {
+        const iframeDoc = mapIframe.contentDocument || mapIframe.contentWindow.document;
+        const leafletMap = iframeDoc.querySelector('.leaflet-container');
+
+        leafletMap.addEventListener('click', function(event) {
+            const popup = iframeDoc.querySelector('.leaflet-popup-content');
+            if (popup) {
+                const popupText = popup.textContent;
+                const coords = popupText.match(/-?\d+\.\d+/g);
+                if (coords && coords.length === 2) {
+                    const lat = parseFloat(coords[0]).toFixed(6);
+                    const log = parseFloat(coords[1]).toFixed(6);
+
+                    latField.value = lat;
+                    logField.value = log;
+
+                    console.log('Latitud:', lat);
+                    console.log('Longitud:', log);
+                }
+            }
+        });
+    };
+});
+</script>
+
+{% endblock  %}

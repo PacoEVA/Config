@@ -1,0 +1,36 @@
+#contenedor {
+    max-width: 800px;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+/* Título */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+/* Estilos de la tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+table thead {
+    background-color: #f2f2f2;
+}
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+/* Filas alternadas */
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+/* Efecto hover en las filas */
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+

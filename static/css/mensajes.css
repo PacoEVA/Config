@@ -1,0 +1,45 @@
+/* Estilos para la lista de mensajes */
+.messages {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos generales para cada mensaje */
+.messages li {
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Mensajes de éxito */
+.messages li.success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+/* Mensajes de error */
+.messages li.error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+/* Mensajes de información */
+.messages li.info {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+/* Mensajes de advertencia */
+.messages li.warning {
+    background-color: #fff3cd;
+    border: 1px solid #ffeeba;
+    color: #856404;
+}

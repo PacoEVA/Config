@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Información de tu Pedido</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 20px;
+      margin: 0;
+    }
+    .container {
+      background-color: #fff;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Información</h1>
+    <p>{{ message }}</p>
+
+    <h2>Datos del Pedido</h2>
+    <p>Fecha: {{data.fecha_ingreso}}</p>
+    <p>Subtotal: {{data.subtotal}}</p>
+    <p>Itbis: {{data.itbis}}</p>
+    <p>Total: {{data.total}}</p>
+    <p>Detalles: {{data.detalles}}</p>
+
+    <h2>Datos de los productos</h2>
+    
+    {% for data in data.pedidoproducto_set.all %}
+      
+      <p>{{ data.producto }} / Cantidad: {{ data.cantidad }} </p>
+
+    {% empty %}
+
+    {% endfor %}
+
+  </div>
+</body>
+</html>
+
+

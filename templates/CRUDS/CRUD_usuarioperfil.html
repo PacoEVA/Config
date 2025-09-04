@@ -1,0 +1,62 @@
+{% extends 'CRUDS/CRUDS.html' %}
+{% load static %}
+
+{% block content%}    
+<main class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <h1 class="display-4 mb-4 text-center">Perfil de Usuario: {{u.nombre_de_usuario}}</h1>
+            
+            <div class="text-center mb-5">
+                {% if u.imagen %}
+                    <div class="mb-4">
+                        <img class="img-fluid rounded-circle shadow" src="{{ u.imagen.url }}" 
+                             alt="Foto de Perfil" style="width: 200px; height: 200px; object-fit: cover;">
+                    </div>
+                {% else %}
+                    <div class="alert alert-secondary mb-4" role="alert">
+                        El usuario no tiene una foto de perfil.
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <h2 class="h3 mb-4">{{ u.nombre }} {{ u.apellido }}</h2>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Nombre de usuario:</div>
+                        <div class="col-md-9">{{ u.nombre_de_usuario }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Correo:</div>
+                        <div class="col-md-9">{{ u.correo }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Dirección:</div>
+                        <div class="col-md-9">{{ u.direccion }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Ciudad:</div>
+                        <div class="col-md-9">{{ u.ciudad }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Casa/Apartamento:</div>
+                        <div class="col-md-9">{{ u.casa_apto }}</div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-3 fw-bold">Teléfono:</div>
+                        <div class="col-md-9">{{ u.telefono }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% endblock %}

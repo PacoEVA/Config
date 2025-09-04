@@ -1,0 +1,34 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock  %}
+
+{% block content %}
+<div id="contenedor">
+    <h1>Listado de Pedidos</h1>
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Ver pedido</th>
+                <th>Total</th>
+                <th>Direccion</th>
+                <th>Detalles</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in pedido %}
+            <tr>
+                <td><a href="{% url 'selpedido' p.id %}">{{ p.id }}</a></td>
+                <td>{{ p.total }}</td>
+                <td>{{ p.direccion }}</td>
+                <td>{{ p.detalles }}</td>
+                <td>{{ p.estado }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

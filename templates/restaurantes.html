@@ -1,0 +1,81 @@
+{% extends "home.html" %}
+{% load static %}
+{% load tz %} 
+
+
+{% block css %}
+<link rel="stylesheet" href=" {% static 'css/restaurantes.css' %} ">
+{% endblock  %}
+  
+
+
+{% block content %}
+
+<div class="restaurant-container">
+
+  <!-- Buscador -->
+  <div class="restaurant-actions">
+    <div class="search-container">
+      <form method="get" class="form-inline mb-4">
+        <input type="text" class="search-input" placeholder="Buscar restaurante..." value="{{ request.GET.q }}" name="q">
+        <button type="submit" class="filter-button">Filtrar</button>
+    </form>
+    </div>
+  </div>
+
+  <h5 class="restaurant-count">{{ restaurantes|length }} restaurantes</h5>
+
+  <!-- Lista de restaurantes -->
+  {% for restaurant in restaurantes %}
+
+    <div class="restaurant-card">
+      <div class="restaurant-content">
+        
+        <!-- Imagen -->
+        <div class="restaurant-image">
+          {% if restaurant.imagen %}
+            <img src="{{ restaurant.imagen.url }}" alt="{{ restaurant.nombre }}">
+          {% else %}
+            <img src="{% static 'img/default_restaurante.png' %}" alt="Imagen no disponible">
+          {% endif %}
+        </div>
+
+        <!-- Detalles -->
+        <div class="restaurant-details">
+          <div class="restaurant-main-info">
+            <h5 class="restaurant-name">{{ restaurant.nombre }}</h5>
+            <p class="restaurant-address">{{ restaurant.direccion }}</p>
+            
+            <!-- Estado de apertura -->
+            {% now "H:i" as hora_actual %}
+            {% if restaurant.estado == 'i' or hora_actual.time < restaurant.horario_apertura or hora_actual.time > restaurant.horario_cierre %}
+              <span class="restaurant-status closed">Cerrado</span>
+            {% else %}
+              <span class="restaurant-status open">Abierto</span>
+            {% endif %}
+          </div>
+
+          <!-- Acciones y otros -->
+          {% if hora_actual.time < restaurant.horario_apertura or hora_actual.time > restaurant.horario_cierre %}
+          <div class="restaurant-actions-info">
+            <a class="view-button">Restaurante Cerrado</a>
+          </div>
+          {% else %}
+          <div class="restaurant-actions-info">
+            <a href="{% url 'restaurante_detalle' restaurant.id %}" class="view-button">Ver más</a>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+  {% empty %}
+    <div class="no-results">
+      <p>No se encontraron restaurantes.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock  %}
+

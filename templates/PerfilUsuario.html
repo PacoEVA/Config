@@ -1,0 +1,38 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/perfilusuario.css' %}">
+{% endblock %}
+
+{% block content%}    
+<main class="profile-main">
+    <h1 class="profile-title">Tu perfil</h1>
+
+    {% if user.imagen %}
+        <div class="profile-img-container">
+            <img class="profile-img" src="{{ user.imagen.url }}" alt="Foto de Perfil">
+        </div>
+    {% else %}
+        <p class="profile-text">No has subido una foto de perfil.</p>
+    {% endif %}
+
+    <h2 class="profile-subtitle">{{ user.nombre }} {{ user.apellido }}</h2>
+    <p class="profile-text"><strong>Nombre de usuario:</strong> {{ user.nombre_de_usuario }}</p>
+    <p class="profile-text"><strong>Correo:</strong> {{ user.correo }}</p>
+    <p class="profile-text"><strong>Dirección:</strong> {{ user.direccion }}</p>
+    <p class="profile-text"><strong>Ciudad:</strong> {{ user.ciudad }}</p>
+    <p class="profile-text"><strong>Casa/Apartamento:</strong> {{ user.casa_apto }}</p>
+    <p class="profile-text"><strong>Teléfono:</strong> {{ user.telefono }}</p>
+    <p class="profile-text"><strong>Ver tus pedidos:</strong> <a href="{% url 'pedidos'%}">{{pedido}}</a></p>
+    <a class="profile-link" href="{% url 'editar_perfil' %}">
+        Editar Información
+    </a>
+
+    <a class="profile-logout" href="{% url 'logout' %}">
+        Logout
+    </a>
+</main>
+
+{% endblock %}
+    

@@ -1,0 +1,84 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block style %}
+    <style>
+        .bienvenida-home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 60px); 
+            background: white
+            color: white;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .bienvenida-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .bienvenida-card img {
+            width: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .bienvenida-card h1 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .bienvenida-card p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .bienvenida-card .btn-bienvenida {
+            background-color: white;
+            color: #ff5e62;
+            padding: 0.7rem 1.4rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bienvenida-card .btn-bienvenida:hover {
+            background-color: #f0f0f0;
+        }
+
+        @media (max-width: 600px) {
+            .bienvenida-card {
+                padding: 1.5rem;
+            }
+
+            .bienvenida-card h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+{% endblock  %}
+    
+
+{% block content %}
+
+    <div class="bienvenida-home">
+        <div class="bienvenida-card">
+            <img src="{% static 'img/EVALOGO.png' %}" alt="Logo EvaFood" class="logo">
+             <h1>¡Bienvenido {{request.user}} a EvaFood!</h1>
+            <p>Tu comida favorita a solo un clic. Ordena, relájate y disfruta desde la comodidad de tu hogar.</p>
+            <a href="{% url 'restaurante' %}">
+                <button class="btn-bienvenida">Explorar Menú</button>
+            </a>
+        </div>
+    </div>
+
+{% endblock%}

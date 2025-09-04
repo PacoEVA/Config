@@ -1,0 +1,36 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock  %}
+
+{% block content %}
+<div id="contenedor">
+    <h1>Listado de Auditorias</h1>
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Tabla</th>
+                <th>Accion</th>
+                <th>Fecha</th>
+                <th>Registro Actualizado</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in aud %}
+            <tr>
+                <td>{{ a.id}}</td>
+                <td>{{ a.usuario.nombre_de_usuario }}</td>
+                <td>{{ a.tabla }}</td>
+                <td>{{ a.accion }}</td>
+                <td>{{ a.fecha_accion }}</td>
+                <td>{{ a.registro_id }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

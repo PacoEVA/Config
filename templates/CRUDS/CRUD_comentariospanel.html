@@ -1,0 +1,42 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/pedidos.css' %}">
+{% endblock  %}
+
+
+{% block content %}
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+<div id="contenedor">
+    <h1>Listado de Comentarios</h1>
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Razon</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in com %}
+            {% if c.respuesta == False %}
+                 <tr>
+                    <td><a href='{% url "comentariosrespuesta" c.id %}'>{{ c.id }}</a></td>
+                    <td>{{ c.usuario }}</td>
+                    <td>{{ c.razon }}</td>
+                    <td>{{ c.fecha }}</td>
+                </tr>
+            {% endif %}
+        {% endfor %} 
+        </tbody>
+    </table>
+</div>
+{% endblock %}

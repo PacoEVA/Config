@@ -1,0 +1,48 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+
+
+{% block content %}
+
+{% if request.method == "POST" %}
+<div class="alert alert-success" role="alert">
+  {% for message in messages %}
+    Hola
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="container mt-5 mb-5">
+  <div class="card shadow">
+    <div class="card-body">
+      <h2 class="card-title mb-4">Responder comentario</h2>
+      <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item"><strong>Usuario:</strong> {{ c.usuario }}</li>
+        <li class="list-group-item"><strong>Tema:</strong> {{ c.tema }}</li>
+        <li class="list-group-item"><strong>Razón:</strong> {{ c.razon }}</li>
+        <li class="list-group-item"><strong>Descripción:</strong> {{ c.descripcion }}</li>
+      </ul>
+
+      <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" id="id" name="id" value="{{ c.id }}" required>
+        <input type="hidden" id="Nombre" name="nombre" value="{{ c.usuario }}" required>
+        <input type="hidden" id="Correo" name="correo" value="{{ c.usuario.correo }}" required>
+
+        <div class="mb-3">
+          <label for="subject" class="form-label">Título:</label>
+          <input type="text" class="form-control" id="subject" name="titulo" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="message" class="form-label">Mensaje:</label>
+          <textarea class="form-control" id="message" name="mensaje" rows="6" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

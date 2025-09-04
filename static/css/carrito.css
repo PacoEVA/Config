@@ -1,0 +1,119 @@
+#contenedor {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+  }
+  
+
+  #contenedor h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+
+  #contenedor .table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+  
+  #contenedor .table th,
+  #contenedor .table td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #ddd;
+  }
+  
+  #contenedor .table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+  
+
+  #contenedor .table tbody tr:hover {
+    background-color: #f9f9f9;
+  }
+  
+
+  #contenedor label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+  }
+  
+  #contenedor input[type="text"],
+  #contenedor textarea,
+  #contenedor select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  
+  #contenedor input[type="text"]:focus,
+  #contenedor textarea:focus,
+  #contenedor select:focus {
+    border-color: #66afe9;
+    outline: none;
+  }
+  
+
+  #contenedor #ver_tarjeta {
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+  }
+  
+
+  #contenedor h2 {
+    text-align: right;
+    margin: 20px 0;
+  }
+  
+
+  #contenedor button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-right: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  #contenedor button:hover {
+    background-color: #0056b3;
+  }
+
+  #contenedor .Cambiar_cantidad {
+    margin: 5px;
+  }  
+
+  #contenedor #mas  {
+    background-color: #007bff;
+  } 
+
+  #contenedor #menos  {
+    background-color: red;
+  }
+
+  #contenedor #eliminar  {
+    background-color: transparent;
+    font-size: x-large;
+  }
+
+  #contenedor #detalles{
+    max-width: 800px;
+  }
+  

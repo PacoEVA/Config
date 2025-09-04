@@ -1,0 +1,22 @@
+{% load static %}
+<header>
+    <div class="interior">
+        <a href="{% url 'inicio' %}" class="logo" target="blank"><img src="{% static 'img/logo.png' %}" alt="Logo"></a>
+        <nav class="navegacion">
+            <ul>
+                <li><a href="{% url 'productos' %}">Productos</a></li>
+                <li><a href="{% url 'categorias' %}">Categorias</a></li>
+                <li><a href="{% url 'restaurante' %}">Restaurantes</a></li>
+                <li><a href="{% url 'sobre_nosotros' %}">Sobre nosotros</a></li>
+                <li><a href="{% url 'perfilusuario' %}">Ajustes</a></li>
+                <li><a href="{% url 'comentarios' %}">Soporte</a></li>
+                <li>
+                    <a href="{% url 'carrito' %}">
+                        <i class="fas fa-shopping-cart"></i> <!-- Ícono de carrito -->
+                        <span id="carrito-counter">{% if request.session.carrito %}{{ request.session.carrito|length }}{% else %}0{% endif %}</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>

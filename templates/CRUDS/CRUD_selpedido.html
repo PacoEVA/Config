@@ -1,0 +1,218 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid px-4 py-3">
+    <!-- Mensajes -->
+    {% if messages %}
+    <div class="alert-container mb-4">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Encabezado -->
+    <div class="card shadow mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h4 mb-0">Detalles del Pedido #{{ sp.id }}</h2>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <!-- Datos del Cliente -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">Datos del Cliente</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Nombre:</dt>
+                        <dd class="col-sm-8">{{ sp.usuario.nombre }} {{ sp.usuario.apellido }}</dd>
+                        
+                        <dt class="col-sm-4">Correo:</dt>
+                        <dd class="col-sm-8">{{ sp.usuario.correo }}</dd>
+                        
+                        <dt class="col-sm-4">Ciudad:</dt>
+                        <dd class="col-sm-8">{{ sp.usuario.ciudad }}</dd>
+                        
+                        <dt class="col-sm-4">Residencia:</dt>
+                        <dd class="col-sm-8">{{ sp.usuario.casa_apto }}</dd>
+                        
+                        <dt class="col-sm-4">Teléfono:</dt>
+                        <dd class="col-sm-8">{{ sp.usuario.telefono }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dirección de Entrega -->
+        <div class="col-md-6">
+            <div class="card h-100 shadow">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">Dirección de Entrega</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Dirección:</dt>
+                        <dd class="col-sm-8">{{ sp.direccion }}</dd>
+                        
+                        <dt class="col-sm-4">Detalles:</dt>
+                        <dd class="col-sm-8">{{ sp.detalles|default:"-" }}</dd>
+                        
+                        <dt class="col-sm-4">Estado:</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-{% if sp.estado == 'pendiente' %}warning{% else %}success{% endif %}">
+                                {{ sp.estado|title }}
+                            </span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurantes y Productos -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">Restaurantes</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for rest in sp.Restaurante.all %}
+                        <li class="list-group-item">{{ rest.nombre }}</li>
+                        {% empty %}
+                        <li class="list-group-item text-muted">No hay restaurantes asociados</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card h-100 shadow">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">Productos</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for prod in sp.producto.all %}
+                        <li class="list-group-item">{{ prod.nombre }}</li>
+                        {% empty %}
+                        <li class="list-group-item text-muted">No hay productos en el pedido</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumen del Pedido -->
+    <div class="card shadow mb-4">
+        <div class="card-header">
+            <h3 class="h5 mb-0">Resumen del Pedido</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <p class="mb-2"><strong>Subtotal:</strong> {{ sp.subtotal }}</p>
+                    <p class="mb-2"><strong>ITBIS:</strong> {{ sp.itbis }}</p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-2"><strong>Total:</strong> <span class="h4 text-success">{{ sp.total }}</span></p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-0"><strong>Método de Pago:</strong> {{ sp.metodo_pago }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Acciones -->
+    <div class="row g-4">
+        {% if sp.estado == 'pendiente' and not request.user.is_staff %}
+        <div class="col-12">
+            <form action="{% url 'cancelar' pedido_id=sp.id %}" method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger w-100" type="submit">Cancelar Pedido</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if request.user.is_staff %}
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-body">
+                    {% if sp.estado == 'pendiente' %}
+                    <form method="POST" class="row g-3">
+                        {% csrf_token %}
+                        <h4 class="mb-3">Completar pedido</h4>
+                        <div class="col-md-8">
+                            {{ form.as_p }}
+                        </div>
+                        <div class="col-md-4">
+                            <input type="hidden" name="id" value="{{ sp.usuario.id }}">
+                            <button class="btn btn-primary w-100" type="submit">Guardar Cambios</button>
+                        </div>
+                    </form>
+                    {% endif %}
+
+                    {% if sp.estado == 'pendiente' %}
+                    <hr class="my-4">
+                    <form method="POST" action="{% url 'EC' %}">
+                        {% csrf_token %}
+                        <h4 class="mb-3">Enviar correo al usuario</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Título:</label>
+                            <input type="text" class="form-control" name="subject" required>
+                        </div>
+                        <input type="hidden" name="id" value="{{ sp.usuario.id }}">
+                        <div class="mb-3">
+                            <label class="form-label">Mensaje:</label>
+                            <textarea class="form-control" name="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-success">Enviar Correo</button>
+                    </form>
+                    {% elif sp.estado == 'completado' %}
+                    <hr class="my-4">
+                    <form method="POST" action="{% url 'ECD' %}">
+                        {% csrf_token %}
+                        <h4 class="mb-3">Enviar dirección al delivery</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre:</label>
+                                <input type="text" class="form-control" name="nombre" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Correo:</label>
+                                <input type="email" class="form-control" name="correo" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Título:</label>
+                                <input type="text" class="form-control" name="titulo" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Mensaje:</label>
+                                <textarea class="form-control" name="mensaje" rows="4" required></textarea>
+                            </div>
+                            <input type="hidden" name="id" value="{{ sp.usuario.id }}">
+                            <input type="hidden" name="id_pedido" value="{{ sp.id }}">
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-success">Enviar Dirección</button>
+                            </div>
+                        </div>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

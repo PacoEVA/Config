@@ -1,0 +1,40 @@
+/* Contenedor principal para alinear los div uno al lado del otro */
+.contenedor {
+    display: flex;
+    justify-content: center; /* Centra los elementos horizontalmente */
+    gap: 20px; /* Espacio entre los div */
+    padding: 20px;
+    background-color: #f4f4f4; /* Fondo general */
+  }
+  
+  /* Estilos generales para los div (Vision, Mision, Valores) */
+  .contenedor div {
+    background-color: #f8f9fa; /* Fondo claro */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra */
+    border-radius: 15px; /* Bordes redondeados */
+    padding: 20px;
+    width: 300px; /* Ancho fijo */
+    text-align: center;
+  }
+  
+  .contenedor h2 {
+    color: #007bff; /* Azul principal */
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  
+  .contenedor p {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  
+  /* Estilo responsivo para pantallas pequeñas */
+  @media (max-width: 768px) {
+    .contenedor {
+      flex-direction: column; /* Cambia los div a estar uno debajo del otro */
+      align-items: center;
+    }
+  }
+  
+

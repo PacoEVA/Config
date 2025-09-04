@@ -1,0 +1,32 @@
+{% extends 'CRUDS/CRUDS.html' %}
+{% load static %}
+    
+{% block content %}
+<div class="container-fluid min-vh-100 d-flex align-items-center bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+                <div class="card shadow-lg p-4 p-md-5 border-0">
+                    <div class="card-body text-center">
+                        <!-- Logo responsivo -->
+                        <img src="{% static 'img/EVALOGO.png' %}" 
+                             alt="Logo EvaFood" 
+                             class="img-fluid mb-4"
+                             style="max-width: 200px;">
+                        
+                        <!-- Título principal -->
+                        <h1 class="display-5 mb-3">
+                            ¡Bienvenido <span class="text-primary">{{ request.user }}</span> al Panel Administrativo!
+                        </h1>
+                        
+                        <!-- Texto descriptivo -->
+                        <p class="lead text-secondary">
+                            Aquí podrás administrar tu negocio fácilmente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock%}

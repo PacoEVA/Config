@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <form method="POST" action="{% url 'realizarpedido' %}">
+        {% csrf_token %}
+        <!-- Aquí se muestra la dirección de envío -->
+        <label for="direccion">Dirección de envío:</label>
+        <input type="text" id="direccion" name="direccion" required>
+        
+        <!-- Detalles adicionales (opcional) -->
+        <label for="detalles">Detalles:</label>
+        <textarea id="detalles" name="detalles"></textarea>
+    
+        <!-- Método de pago -->
+        <label for="metodo_pago">Método de pago:</label>
+        <select id="metodo_pago" name="metodo_pago">
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+        </select>
+    
+        <button type="submit">Realizar Pedido</button>
+    </form>
+    
+</body>
+</html>

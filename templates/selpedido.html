@@ -1,0 +1,80 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/selpedido.css' %}">
+{% endblock  %}
+
+{% block content %}
+<main class="order-container">
+    <!-- Encabezado -->
+    <header class="order-header">
+      <h1>Detalles del Pedido</h1>
+    </header>
+
+    <!-- Información del Cliente y Entrega -->
+    <section class="order-info">
+      <div class="customer-details">
+        <h2>Datos del Cliente</h2>
+        <p><strong>Nombre:</strong> {{ sp.usuario.nombre }} {{ sp.usuario.apellido }}</p>
+        <p><strong>Correo:</strong> {{ sp.usuario.correo }}</p>
+        <p><strong>Ciudad:</strong> {{ sp.usuario.ciudad }}</p>
+        <p><strong>Casa/Apartamento:</strong> {{ sp.usuario.casa_apto }}</p>
+        <p><strong>Teléfono:</strong> {{ sp.usuario.telefono }}</p>
+      </div>
+      <div class="delivery-details">
+        <h2>Dirección de Entrega</h2>
+        <p><strong>Dirección:</strong> {{ sp.direccion }}</p>
+        <p><strong>Detalles:</strong> {{ sp.detalles }}</p>
+        <p><strong>Estado:</strong> {{ sp.estado }}</p>
+      </div>
+    </section>
+
+    <!-- Restaurantes y Productos -->
+    <section class="order-items">
+      <div class="order-restaurants">
+        <h2>Restaurantes</h2>
+        <ul>
+          {% for rest in sp.Restaurante.all %}
+            <li>{{ rest.nombre }}</li>
+          {% empty %}
+            <li>No hay restaurantes asociados.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="order-products">
+        <h2>Productos</h2>
+        <ul>
+          {% for prod in sp.producto.all %}
+            <li>{{ prod.nombre }}</li>
+          {% empty %}
+            <li>No hay productos en el pedido.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Resumen del Pedido -->
+    <section class="order-summary">
+      <p><strong>Subtotal:</strong> {{ sp.subtotal }}</p>
+      <p><strong>Itbis:</strong> {{ sp.itbis }}</p>
+      <p><strong>Total:</strong> {{ sp.total }}</p>
+      <p><strong>Método de Pago:</strong> {{ sp.metodo_pago }}</p>
+    </section>
+
+    {% if sp.estado == 'pendiente' %}
+    
+      <form action="{% url 'cancelar' pedido_id=sp.id %}" method="post">
+        {% csrf_token %}
+        <button class="agregar" type="submit">Cancelar</button>
+      </form>
+
+      <form action="{% url 'editar_pedido' id=sp.id %}" method="post">
+        {% csrf_token %}
+        <button class="agregar" type="submit">Editar pedido</button>
+      </form>
+
+    {% endif %}
+</main>
+{% endblock  %}
+

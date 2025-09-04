@@ -1,0 +1,89 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <!-- Encabezado con botón de volver -->
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0"><i class="fas fa-eye me-2"></i>Detalle del Restaurante</h3>
+                    <a href="{% url 'CRUD_restaurante' %}" class="btn btn-light btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i>Volver
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <!-- Columna de la imagen -->
+                        <div class="col-md-6 text-center">
+                            <img src="{{ restaurante.imagen.url }}" 
+                                 alt="{{ restaurante.nombre }}" 
+                                 class="img-fluid rounded-3 shadow-sm mb-3"
+                                 style="max-height: 300px; width: auto;">
+                            
+                            <!-- Estado como badge -->
+                            <div class="mt-3">
+                                <span class="badge {% if restaurante.estado == 'a' %}bg-success{% else %}bg-danger{% endif %} fs-6">
+                                    {% if restaurante.estado == 'a' %}
+                                    Activo
+                                    {% else %}
+                                    Inactivo
+                                    {% endif %}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Columna de detalles -->
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">Nombre:</dt>
+                                <dd class="col-sm-8">{{ restaurante.nombre }}</dd>
+
+                                <dt class="col-sm-4">direccion:</dt>
+                                <dd class="col-sm-8">{{ restaurante.direccion }}</dd>
+
+                                <dt class="col-sm-4">Telefono:</dt>
+                                <dd class="col-sm-8">{{ restaurante.telefono }}</dd>
+
+                                <dt class="col-sm-4">Correo:</dt>
+                                <dd class="col-sm-8">${{ restaurante.correo }}</dd>
+
+                                <dt class="col-sm-4">Apertura:</dt>
+                                <dd class="col-sm-8">{{ restaurante.horario_apertura }} unidades</dd>
+
+                                <dt class="col-sm-4">Cierre:</dt>
+                                <dd class="col-sm-8">{{ restaurante.horario_cierre }}</dd>
+
+                                <dt class="col-sm-4">Fecha de creacion:</dt>
+                                <dd class="col-sm-8">{{ restaurante.fecha_de_creacion }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    dt {
+        font-weight: 500;
+        color: #6c757d;
+    }
+    
+    dd {
+        margin-bottom: 0.8rem;
+    }
+    
+    .card-header h3 {
+        letter-spacing: 0.5px;
+    }
+    
+    .img-fluid {
+        border: 3px solid #dee2e6;
+        padding: 0.25rem;
+    }
+</style>
+{% endblock %}
+    

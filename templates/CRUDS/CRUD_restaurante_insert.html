@@ -1,0 +1,82 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title mb-0">Añadir Restaurante</h1>
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                <div class="row g-3">
+                    <!-- Columna Izquierda -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="id_nombre" class="form-label">Nombre del Restaurante</label>
+                            {{ form.nombre }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_restaurante_id" class="form-label">Direccion</label>
+                            {{ form.direccion }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_cantidad" class="form-label">Telefono</label>
+                            {{ form.telefono }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_cantidad" class="form-label">Correo</label>
+                            {{ form.correo }}
+                        </div>
+
+                        
+                    </div>
+
+                    <!-- Columna Derecha -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="id_categoria" class="form-label">Apertura</label>
+                            {{ form.horario_apertura }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_fecha_ingreso" class="form-label">Cierre</label>
+                            {{ form.horario_cierre }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_imagen" class="form-label">Imagen del Restaurante</label>
+                            {{ form.imagen }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-save me-2"></i>Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<style>
+    .form-control:invalid {
+        border-color: #dc3545;
+    }
+    .invalid-feedback {
+        display: block;
+    }
+</style>
+
+
+{% endblock %}

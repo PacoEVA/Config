@@ -1,0 +1,92 @@
+{% extends "home.html" %}
+{% load static %}
+
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/restaurante_detalle.css' %}">
+<link rel="stylesheet" href=" {% static 'css/restaurantes.css' %} ">
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="restaurant-detail-container">
+        <!-- Header con imagen del restaurante -->
+        <div class="restaurant-header">
+            <div class="restaurant-image-container">
+                {% if restaurant.imagen %}
+                    <img src="{{ restaurant.imagen.url }}" alt="{{ restaurant.nombre }}" class="restaurant-main-image">
+                {% else %}
+                    <img src="{% static 'img/default_restaurante.png' %}" alt="Imagen no disponible" class="restaurant-main-image">
+                {% endif %}
+            </div>
+            
+            <div class="restaurant-info">
+                <h1 class="restaurant-title">{{ restaurant.nombre }}</h1>
+                <p class="restaurant-address">
+                    <i class="bi bi-geo-alt"></i> {{ restaurant.direccion }}
+                </p>
+                
+                <!-- Estado y horario -->
+                <div class="restaurant-status-container">
+                    {% now "H:i" as hora_actual %}
+                    {% if restaurant.estado == 'i' or hora_actual.time < restaurant.horario_apertura or hora_actual.time > restaurant.horario_cierre %}
+                        <span class="status-badge closed">Cerrado</span>
+                    {% else %}
+                        <span class="status-badge open">Abierto</span>
+                    {% endif %}
+                    
+                    <span class="schedule">
+                        <i class="bi bi-clock"></i> 
+                        {{ restaurant.horario_apertura|time:"H:i" }} - {{ restaurant.horario_cierre|time:"H:i" }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Listado de categorías y productos -->
+        <div class="menu-container">
+            {% for categoria in categorias %}
+                {% if categoria.producto_set.all %}
+                    <div class="category-section" id="categoria-{{ categoria.id }}">
+                        <h2 class="category-title">
+                            {% if categoria.imagen %}
+                                <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}" class="category-icon">
+                            {% endif %}
+                            {{ categoria.nombre }}
+                        </h2>
+                        
+                        <div class="products-grid">
+                            {% for producto in categoria.producto_set.all %}
+                                {% if producto.estado and producto.restaurante_id.id == restaurant.id %}
+                                    <div class="product-card">
+                                        <div class="product-image-container">
+                                            {% if producto.imagen %}
+                                                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="product-image">
+                                            {% else %}
+                                                <img src="{% static 'img/default_producto.png' %}" alt="Imagen no disponible" class="product-image">
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="product-info">
+                                            <h3 class="product-name">{{ producto.nombre }}</h3>
+                                            <p class="product-description">{{ producto.descripcion }}</p>
+                                            <div class="product-footer">
+                                                <span class="product-price">${{ producto.precio }}</span>
+                                                <button  id = 'btncarrito-{{item.id}}' class = 'agregar' onclick="agregarAlCarrito('{{ producto.id }}', '{{ producto.nombre }}', '{{ producto.precio }}', '{{ producto.imagen.url }}');">
+                                                    🛒
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
+    
+    

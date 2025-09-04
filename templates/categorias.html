@@ -1,0 +1,61 @@
+{% extends "home.html" %}
+{% load static %}
+{% load tz %} 
+
+{% block css %}
+<link rel="stylesheet" href=" {% static 'css/categorias.css' %} ">
+{% endblock  %}
+
+{% block content %}
+
+<div class="category-container">
+
+  <!-- Buscador -->
+  <div class="category-actions">
+    <div class="search-container">
+      <form method="get" class="form-inline mb-4">
+        <input type="text" class="search-input" placeholder="Buscar categoría..." value="{{ request.GET.q }}" name="q">
+        <button type="submit" class="filter-button">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+
+
+  <!-- Lista de categorías -->
+  {% for categoria in categorias %}
+  {% if categoria.estado == 'a' %}
+    <div class="category-card">
+      <div class="category-content">
+        
+        <!-- Imagen -->
+        <div class="category-image">
+          {% if categoria.imagen %}
+            <img src="{{ categoria.imagen.url }}" alt="{{ categoria.nombre }}">
+          {% else %}
+            <img src="{% static 'img/default_categoria.png' %}" alt="Imagen no disponible">
+          {% endif %}
+        </div>
+
+        <!-- Detalles -->
+        <div class="category-details">
+          <div class="category-main-info">
+            <h5 class="category-name">{{ categoria.nombre }}</h5>
+          </div>
+
+          <!-- Acciones -->
+          <div class="category-actions-info">
+            <a href="" class="view-button">Ver productos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+  {% empty %}
+    <div class="no-results">
+      <p>No se encontraron categorías.</p>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock  %}

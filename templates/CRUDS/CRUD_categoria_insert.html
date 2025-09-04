@@ -1,0 +1,59 @@
+{% extends "CRUDS/CRUDS.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h1 class="card-title mb-0">Añadir Categoria.</h1>
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                <div class="row g-3">
+                    <!-- Columna Izquierda -->
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="id_nombre" class="form-label">Nombre de la categoria.</label>
+                            {{ form.nombre }}
+                            <div class="invalid-feedback">
+                                Por favor ingrese el de la categoria.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="id_imagen" class="form-label">Imagen de la categoria.</label>
+                            {{ form.imagen }}
+                        </div>
+
+                        <div class="mb-3 form-check form-switch">
+                            {{ form.estado }}
+                            <label class="form-check-label" for="id_estado">Estado de categoria</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="bi bi-save me-2"></i>Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+
+<style>
+    .form-control:invalid {
+        border-color: #dc3545;
+    }
+    .invalid-feedback {
+        display: block;
+    }
+</style>
+
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'home.html' %}
+{% load static%}
+
+{% block css %}
+<link rel="stylesheet" href=" {% static 'css/editarperfil.css' %} ">
+{% endblock  %}
+
+
+{% block content %}
+<main>
+    <h1>Editar Perfil</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">
+            Guardar Cambios
+        </button>
+    </form>
+</main>
+{% endblock  %}

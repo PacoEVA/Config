@@ -1,0 +1,67 @@
+{% extends "CRUDS/CRUDS.html" %}
+
+{% block content %}
+<div class="row mt-2" id = 'filtro'>
+    <div class="col-md-6"> 
+        <h3>Reportes</h3>
+        <form method="POST" >
+            {% csrf_token %}
+            
+            <!-- Fila contenedora de los selects -->
+            <div class="row">
+                <!-- Columna para tablas -->
+                <div class="col-md-6 mb-3">
+                    <section class="tables-selection">
+                        <div class="form-group">
+                            <label for="tablaSelect">Tablas disponibles:</label>
+                            <select class="form-control" id="tablaSelect" name="tabla">
+                                <option value='erp_pedido'>Pedidos</option>
+                                <option value='erp_producto'>Productos</option>
+                                <option value='erp_usuario'>Usuarios</option>
+                                <option value='erp_pago'>Pagos</option>
+                                <option value='erp_categoria'>Categorias</option>
+                                <option value='erp_restaurante'>Restaurantes</option>
+                                <option value='erp_auditoria'>Auditorias</option>
+                                <option value='erp_comentarios'>Comentarios</option>
+                            </select>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            
+            <div class="flex-shrink-0 mb-3">
+                <button type="submit" class="btn btn-primary h-100">Enviar</button>
+            </div>
+        </form>
+    </div>
+
+    {% if tabla == "pago" %}
+        {% include 'ESTADISTICAS/pago.html' %}
+
+    {% elif tabla == "producto" %}
+        {% include 'ESTADISTICAS/producto.html' %}
+
+    {% elif tabla == "auditoria" %}
+        {% include 'ESTADISTICAS/auditoria.html' %}
+
+    {% elif tabla == "restaurante" %}
+        {% include 'ESTADISTICAS/restaurante.html' %}
+
+    {% elif tabla == "pedido" %}
+        {% include 'ESTADISTICAS/pedido.html' %}
+
+    {% elif tabla == "usuario" %}
+        {% include 'ESTADISTICAS/usuario.html' %}
+
+    {% elif tabla == "categoria" %}
+        {% include 'ESTADISTICAS/categoria.html' %}
+
+    {% elif tabla == "comentarios" %}
+        {% include 'ESTADISTICAS/comentario.html' %}
+    {% else %}
+    
+    {% endif %}
+</div>
+
+{% endblock  %}

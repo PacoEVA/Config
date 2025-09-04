@@ -1,0 +1,50 @@
+{% extends "home.html" %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href=" {% static 'css/producto.css' %} ">
+<link rel="stylesheet" href=" {% static 'css/categorias.css' %} ">
+{% endblock  %}
+
+{% block content %}
+<div class="category-container">
+    <div class="category-actions">
+        <div class="search-container">
+        <form method="get" class="form-inline mb-4">
+            <input type="text" class="search-input" placeholder="Buscar Producto..." value="{{ request.GET.q }}" name="q">
+            <button type="submit" class="filter-button">Buscar</button>
+        </form>
+        </div>
+    </div>
+
+
+    <div class="productos-container">
+    {% for item in producto %}
+        {% if item.cantidad > 0 and item.estado and item.restaurante_id.estado %}
+        <div class="contenedor" id="producto">
+            <div class="producto-content">
+                {% if item.imagen %}
+                <img src="{{ item.imagen.url }}" class="imagen">
+                {% else %}
+                <img src="{% static 'img/default_producto.png' %}" class="imagen">
+                {% endif %}
+
+                <div class="producto-info">
+                    <h3>{{ item.nombre }}</h3>
+                    <div class="detalles-adicionales">
+                        <span class="restaurante">{{ item.restaurante_id.nombre }}</span>
+                        <span class="precio">${{ item.precio }}</span>
+                    </div>
+                </div>
+
+                <button id='btncarrito-{{item.id}}' class='agregar' 
+                        onclick="agregarAlCarrito('{{ item.id }}', '{{ item.nombre }}', '{{ item.precio }}', '{{ item.imagen.url }}');">
+                    Agregar 🛒
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %} 
+    </div>
+</div>
+{% endblock  %}

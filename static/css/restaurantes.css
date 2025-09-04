@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Contenedor principal */
+.restaurant-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+/* Barra de búsqueda actualizada */
+.restaurant-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.search-container {
+  display: flex;
+  width: 500px;
+  max-width: 100%;
+}
+
+.search-input {
+  padding: 0.7rem 1.2rem;
+  border: 1px solid #ddd;
+  border-radius: 8px 0 0 8px;
+  flex-grow: 1;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ff8000;
+}
+
+.filter-button {
+  padding: 0.7rem 1.5rem;
+  background: #ff8000;
+  color: white;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.filter-button:hover {
+  background: #e67300;
+  transform: translateY(-1px);
+}
+
+/* Contador */
+.restaurant-count {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Tarjetas actualizadas */
+.restaurant-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.restaurant-content {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+}
+
+.restaurant-image {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0; /* Eliminamos padding original */
+}
+
+.restaurant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-details {
+  flex-grow: 1;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.restaurant-main-info {
+  max-width: 60%;
+}
+
+.restaurant-name {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.restaurant-address {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.restaurant-status {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.restaurant-status.open {
+  color: #2e7d32;
+  background-color: #e8f5e9;
+}
+
+.restaurant-status.closed {
+  color: #c62828;
+  background-color: #ffebee;
+}
+
+.restaurant-actions-info {
+  margin-left: auto;
+}
+
+.view-button {
+  padding: 0.5rem 1.5rem;
+  background: white;
+  border: 1px solid #ff8000;
+  border-radius: 20px;
+  color: #ff8000;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.view-button:hover {
+  background: #ff8000;
+  color: white;
+}
+
+/* Elementos específicos de restaurantes (mantenidos) */
+.delivery-info {
+  font-size: 0.9rem;
+  color: #2e7d32;
+  margin-bottom: 0.3rem;
+}
+
+.rating-info {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+
+  

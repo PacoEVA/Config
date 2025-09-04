@@ -1,0 +1,81 @@
+{% extends "CRUDS/CRUDS.html" %}
+
+{% block content %}
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href='{% url "CRUD_agregar_restaurante" %}'>
+            <div class="d-flex">
+                <button class="btn btn-primary btn-lg add-product-btn">
+                    <i class="fas fa-plus-circle"></i> Agregar Restaurante
+                </button>
+            </div>
+            </a>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Lista de Restaurante</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Restaurante</th>
+                                <th>Apertura</th>
+                                <th>Cierre</th>
+                                <th>Estado</th>
+                                <th>Dirreccion</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            
+                            {% for restaurante in rest %}
+                            <tr>
+                                <td>
+                                    <img src="{{ restaurante.imagen.url }}" 
+                                         alt="Imagen del producto" 
+                                         class="img-thumbnail" 
+                                         style="width: 80px; height: auto;">
+                                </td>
+                                <td>{{restaurante.nombre}}</td>
+                                <td>{{restaurante.horario_apertura}}</td>
+                                <td>{{restaurante.horario_cierre}}</td>
+                                {% if restaurante.estado == 'a' %}
+                                <td>Activo</td>
+                                {% else %}
+                                <td>Inactivo</td>
+                                {% endif %}
+                                <td>{{restaurante.direccion}}</td>
+                                <td class="actions-buttons">
+                                    <div class="d-flex gap-2">
+                                        <div class="d-flex gap-2">
+                                            <a href="{% url 'CRUD_select_restaurante' restaurante.id %}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-eye"></i> Ver
+                                            </a>
+                                            <a href="{% url 'CRUD_editar_restaurante' restaurante.id %}" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-edit"></i> Editar
+                                            </a>
+                                            <a href="" class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash-alt"></i> Borrar
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
